@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="{% url 'add' %}"><button>Add</button></a> <br>
+    {% for post in posts %}
+
+    <h2>{{ post.id }}</h2>
+    <h2>{{ post.title }}</h2>
+    <h2>{{ post.description }}</h2>
+    <h2>{{ post.created_at }}</h2>
+
+    <a href="{% url 'delete' post.id %}"><button>Delete</button></a>
+    <a href="{% url 'update' post.id %}"><button>Update</button></a>
+    <a href="{% url 'get_id' post.id %}"><button>Details</button></a>
+    {% endfor %}
+</body>
+</html>
